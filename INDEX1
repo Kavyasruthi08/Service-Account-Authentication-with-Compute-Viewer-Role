@@ -1,0 +1,105 @@
+🔐 What You’re Doing (Simple Idea)
+You will:
+1.	Create a Service Account 
+2.	Give it Compute Viewer permission 
+3.	Attach it to a VM 
+👉 So the VM can securely access resources without passwords
+All inside Google Cloud
+________________________________________
+🧠 Key Concepts (Very Easy)
+•	Service Account → Identity used by machines (not humans) 
+•	Compute Viewer → Can view VM details, not modify 
+•	Attach to VM → VM uses that identity automatically 
+________________________________________
+🚀 COMPLETE STEP-BY-STEP GUIDE
+________________________________________
+✅ Step 1: Open Service Accounts
+1.	Go to:
+Navigation Menu (☰) → IAM & Admin → Service Accounts 
+2.	Click:
+👉 Create Service Account 
+________________________________________
+✅ Step 2: Create Service Account
+________________________________________
+🔹 Basic Info
+Field	Value
+Service account name	compute-viewer-sa
+Description	Service account for VM access
+👉 Click Create and Continue
+________________________________________
+✅ Step 3: Assign Role
+________________________________________
+🔹 Select Role
+Click:
+👉 Select a role
+Choose:
+Compute Engine → Compute Viewer
+👉 Click Continue
+________________________________________
+✅ Step 4: Finish Creation
+👉 Click Done
+🎉 Service Account created!
+________________________________________
+🖥️ Step 5: Attach Service Account to VM
+________________________________________
+🔹 Option A: While Creating VM (Best Way)
+1.	Go to:
+Compute Engine → VM instances 
+2.	Click:
+👉 Create Instance 
+________________________________________
+🔹 Configure VM
+Field	Value
+Name	vm-with-sa
+Region	us-central1
+Machine	e2-micro
+________________________________________
+🔹 Service Account Section (IMPORTANT 🔥)
+Find:
+👉 Identity and API access
+________________________________________
+Set:
+Field	Value
+Service account	compute-viewer-sa
+👉 Leave access scopes as default
+________________________________________
+👉 Click Create
+________________________________________
+🔄 Option B: Attach to Existing VM
+If VM already exists:
+1.	Go to VM instances 
+2.	Click VM name 
+3.	Click Edit 
+4.	Find:
+👉 Service account 
+5.	Select:
+compute-viewer-sa 
+6.	Click Save 
+________________________________________
+🔍 Step 6: Verify (Important)
+________________________________________
+Connect to VM
+Click:
+👉 SSH
+________________________________________
+Run Command:
+gcloud compute instances list
+👉 This works because:
+•	VM is using Service Account 
+•	Service Account has Compute Viewer role 
+________________________________________
+🎉 DONE!
+You now have:
+•	✅ Service Account created 
+•	✅ Compute Viewer role assigned 
+•	✅ Attached to VM 
+•	✅ Secure authentication working 
+________________________________________
+🔐 Why This Is Important
+Instead of:
+❌ Using passwords
+❌ Hardcoding credentials
+You used:
+✅ Secure identity (Service Account)
+✅ Role-based access
+
